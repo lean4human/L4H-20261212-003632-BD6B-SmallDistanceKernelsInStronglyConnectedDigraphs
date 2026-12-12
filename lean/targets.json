@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-003632-BD6B-SmallDistanceKernelsInStronglyConnectedDigraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $q \\ge 3$, is there a constant $C(q)$ such that every finite strongly connected digraph $D$ has a $q$-kernel $Q$ with the following size bound?\n\n$$\\lvert Q\\rvert \\le \\frac{\\lvert V(D)\\rvert}{q} + C(q)$$",
+          "title": "Small q-kernels in strongly connected digraphs",
+          "value": "A positive answer would give the sharp leading coefficient for the smallest distance kernel in strongly connected digraphs at each radius in the question. The bound asks for a uniform error independent of the graph order."
+        },
+        "zh": {
+          "statement": "对每个整数 $q \\ge 3$，是否存在一个常数 $C(q)$，使每个有限强连通有向图 $D$都有一个满足下式的 $q$-核 $Q$？\n\n$$\\lvert Q\\rvert \\le \\frac{\\lvert V(D)\\rvert}{q} + C(q)$$",
+          "title": "强连通有向图中的小型距离核",
+          "value": "肯定答案将确定强连通有向图中最小距离核大小的最优首项系数，覆盖题中每个半径。所问上界只允许误差随半径变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiaoyi Wang",
+          "Bo Deng",
+          "Bin Chen"
+        ],
+        "locator": "Problem Three dot One in the paper by Xiaoyi Wang, Bo Deng, and Bin Chen. The complete quotation is Question One dot Five on page two in Section One of the first arXiv version of the paper by Irena Penev, Maya Stein, and Ana Trujillo-Negrete.",
+        "path": "README.md",
+        "prior_credit": "Xiaoyi Wang, Bo Deng, and Bin Chen posed the question and gave lower-bound examples that make the leading coefficient sharp. Irena Penev, Maya Stein, and Ana Trujillo-Negrete quote the question and deduce the bipartite case with additive constant one in the following paragraph.",
+        "revision": "ebd9dad1ff262f4f9a3f743d683bd45419543af8",
+        "sha256": "c39815764dcc1dbf09249ed16f39ed9d7247461af15536489299d5140465684e"
+      },
+      "state": "preparing",
+      "target_digest": "87fcb92547bf32fb834bb949020006bfa208387c410b3342683d9978e4f18fb4"
+    }
+  }
 }
