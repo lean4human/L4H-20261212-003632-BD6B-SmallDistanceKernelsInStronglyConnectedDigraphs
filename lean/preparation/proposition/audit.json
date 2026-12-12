@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Radius three is included. Radii one and two lie outside the proposition.",
+      "clause": "radius",
+      "conclusion": "Each admissible radius has its own uniform bound obligation.",
+      "definitions": "The source integers at least three are exactly the natural numbers at least three under inclusion into the integers.",
+      "dependencies": "Natural numerals and the natural order express the same threshold as the source.",
+      "hypotheses": "The lower threshold is inclusive and imposes no parity condition.",
+      "nonvacuity": "Radii three and four are admissible and each has strongly connected graph instances.",
+      "quantifiers": "The universal radius quantifier precedes the choices of a constant, a graph and a kernel.",
+      "scope_and_credit": "The radius condition occurs in Wang, Deng, and Chen’s question as quoted on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any real allowance can be rounded upward and increased to zero if necessary, preserving the bound.",
+      "clause": "uniform-constant",
+      "conclusion": "The estimate allows the additive term to vary with the radius and requires it to be uniform over graphs.",
+      "definitions": "The source uses an additive term depending only on the radius.",
+      "dependencies": "Enlarging the additive term preserves the size estimate, so the natural domain for the allowance suffices.",
+      "hypotheses": "The same constant applies to all admissible graphs regardless of the number of vertices.",
+      "nonvacuity": "A loopless singleton graph forces a positive natural allowance at each admissible radius.",
+      "quantifiers": "One constant is selected at each radius before the finite vertex type and graph are quantified.",
+      "scope_and_credit": "The convention preceding Question One dot Four identifies the uniform additive term in Question One dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty type is harmless because it admits the empty kernel. A singleton also satisfies the loop condition.",
+      "clause": "finite-loopless-digraph",
+      "conclusion": "The bound applies to every finite digraph of this kind that meets the directed connectivity assumption.",
+      "definitions": "Proposition-valued adjacency records the presence of an arc on each ordered vertex pair.",
+      "dependencies": "The finite vertex type and adjacency encode the finite directed arc set in the source convention.",
+      "hypotheses": "The diagonal condition excludes loops. The two possible opposite arcs are represented independently.",
+      "nonvacuity": "The digraph on two vertices with both opposite arcs is an admissible nonempty instance.",
+      "quantifiers": "The target ranges over every digraph on every finite vertex type after the choice of the constant.",
+      "scope_and_credit": "The arc convention is stated in Section Two of the quoting paper. The target covers both bipartite and non-bipartite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints admit the zero-length path with one vertex. The condition is vacuous on the empty graph.",
+      "clause": "strong-connectivity",
+      "conclusion": "The kernel obligation applies to each digraph satisfying this all-pairs reachability condition.",
+      "definitions": "The quiver lifts exactly the given ordered adjacency. Its paths follow arcs in their recorded direction.",
+      "dependencies": "Quiver path endpoints and the no-repeat condition encode the source path convention.",
+      "hypotheses": "The path must be directed in the stated order. Deleting repeated-vertex segments converts any witnessing walk to a simple path.",
+      "nonvacuity": "A directed cycle provides a simple directed path for each distinct ordered pair and a zero-length path for each equal pair.",
+      "quantifiers": "Every ordered pair of graph vertices must have a path with the specified start and end.",
+      "scope_and_credit": "The question requires strong connectivity, which Section Two defines on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is independent. A singleton is independent whenever the graph is loopless.",
+      "clause": "independence",
+      "conclusion": "The chosen kernel contains no pair joined by an edge of the underlying graph.",
+      "definitions": "The underlying graph contains an edge if either of the corresponding arcs is present.",
+      "dependencies": "Applying the adjacency predicate in each order excludes both orientations of an edge.",
+      "hypotheses": "Looplessness makes the additional check on a pair of equal kernel vertices valid.",
+      "nonvacuity": "A singleton in the two-vertex graph with opposite arcs is independent and reaches both vertices.",
+      "quantifiers": "After the graph is fixed, one finite vertex set is chosen and every ordered pair of its members is checked.",
+      "scope_and_credit": "Independence comes from the kernel definition on page one and the underlying graph definition on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A member of the kernel reaches itself at length zero. A nonempty vertex type requires a nonempty kernel.",
+      "clause": "outward-covering",
+      "conclusion": "Every graph vertex lies within the prescribed outward distance of the independent set.",
+      "definitions": "The directed path starts at the kernel member and ends at the covered vertex. Its length counts arcs.",
+      "dependencies": "The order of the path endpoints and its length match directed distance in the source.",
+      "hypotheses": "The arcs follow the current digraph. Deleting repeated-vertex segments preserves reachability and cannot increase the length.",
+      "nonvacuity": "The loopless singleton is covered by the zero-length path from its sole member.",
+      "quantifiers": "For each vertex, a possibly different member of the same kernel supplies a covering path.",
+      "scope_and_credit": "The kernel definition on page one and the path convention on page four use outward reachability and arc count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cross-multiplication preserves the rational bound also when the graph order is indivisible by the radius.",
+      "clause": "size-bound",
+      "conclusion": "Multiplying the fractional upper bound by the radius gives the exact natural-number comparison in the target.",
+      "definitions": "The two cardinalities count the kernel and the entire vertex type. The allowance was selected for the radius.",
+      "dependencies": "Finite cardinalities embed into the rationals preserving arithmetic and order, so natural division is unnecessary.",
+      "hypotheses": "The positive radius preserves the direction of the upper inequality on multiplication.",
+      "nonvacuity": "In a graph on two vertices with opposite arcs the singleton kernel satisfies the size bound with an allowance of one.",
+      "quantifiers": "The upper bound applies to the same kernel that witnesses independence and coverage for the given graph.",
+      "scope_and_credit": "Question One dot Five uses the radius as denominator and attributes the question to Wang, Deng, and Chen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dda45602de37affdd32084231550cf39d869aa9bb730eea090c987bd62f0c47d",
+  "repository": "lean4human/L4H-20261212-003632-BD6B-SmallDistanceKernelsInStronglyConnectedDigraphs",
+  "reviewer_operation": "site-review-S76P61xKtpoPRjA1m041u-ALf-KlmF8jKibzJvS93KA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question One dot Five on page two quotes all of Wang, Deng, and Chen’s Problem Three dot One. The seven anchors cover the radius, uniform additive constant, finite loopless digraphs, directed strong connectivity, independence, outward path coverage and the complete size bound. Pages one and four supply the graph and kernel conventions.",
+  "source_digest": "c39815764dcc1dbf09249ed16f39ed9d7247461af15536489299d5140465684e",
+  "target_id": "proposition"
+}

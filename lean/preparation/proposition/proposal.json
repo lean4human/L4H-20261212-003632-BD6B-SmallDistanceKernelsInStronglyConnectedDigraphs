@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $q \\ge 3$",
+      "id": "radius",
+      "lean_fragment": "∀ q : ℕ, 3 ≤ q →\n    ∃ C : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The additive constant $C(q)$ depends only on $q$.",
+      "id": "uniform-constant",
+      "lean_fragment": "∃ C : ℕ,\n      ∀ (V : Type) [Fintype V] (G : Digraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A digraph $D$ has no loops and has at most one arc per ordered pair of vertices. Opposite arcs may coexist.",
+      "id": "finite-loopless-digraph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : Digraph V),\n        (∀ v, ¬ G.Adj v v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Strong connectivity means that for every ordered pair of vertices there is a directed path from the first vertex to the second.",
+      "id": "strong-connectivity",
+      "lean_fragment": "letI : Quiver.{0} V := ⟨fun a b => PLift (G.Adj a b)⟩\n        (∀ a b : V, ∃ p : Quiver.Path a b, p.vertices.Nodup) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $q$-kernel $Q \\subseteq V(D)$ is independent in the underlying graph",
+      "id": "independence",
+      "lean_fragment": "∃ Q : Finset V,\n          (∀ ⦃a b⦄, a ∈ Q → b ∈ Q → ¬ G.Adj a b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every vertex of $D$ can be reached from some vertex of $Q$ by a directed path in $D$ of at most $q$ arcs. Paths of length zero are allowed.",
+      "id": "outward-covering",
+      "lean_fragment": "(∀ v : V, ∃ a ∈ Q, ∃ p : Quiver.Path a v,\n            p.vertices.Nodup ∧ p.length ≤ q) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lvert Q\\rvert \\le \\frac{\\lvert V(D)\\rvert}{q} + C(q)$$",
+      "id": "size-bound",
+      "lean_fragment": "q * Q.card ≤ Fintype.card V + q * C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ebd9dad1ff262f4f9a3f743d683bd45419543af8",
+  "reading": {
+    "en": {
+      "contribution": "The proposition specifies a uniform size bound for finite loopless strongly connected digraphs at each integer radius of at least three. The required kernel is an independent set that reaches every vertex along a directed path within that radius.",
+      "credit": "Xiaoyi Wang, Bo Deng, and Bin Chen posed Problem Three dot One and gave the lower-bound examples. Irena Penev, Maya Stein, and Ana Trujillo-Negrete quote it as Question One dot Five and establish the bipartite case with additive constant one.",
+      "motivation": "Known lower-bound examples constrain the leading coefficient. The question asks whether that coefficient also yields a uniform upper bound for the smallest distance kernel of every strongly connected digraph, with an additive allowance depending only on radius.",
+      "statement": "For every integer $q \\ge 3$, is there a constant $C(q)$ such that every finite strongly connected digraph $D$ has a $q$-kernel $Q$ with the following size bound?\n\n$$\\lvert Q\\rvert \\le \\frac{\\lvert V(D)\\rvert}{q} + C(q)$$",
+      "title": "Small q-kernels in strongly connected digraphs"
+    },
+    "zh": {
+      "contribution": "本命题确切表述有限无自环强连通有向图中的统一上界。对每个至少为三的整数半径，要求存在一个独立点集，使图中每个顶点都可由该集合沿长度不超过半径的有向路径到达。",
+      "credit": "Xiaoyi Wang、Bo Deng 和 Bin Chen 提出问题三之一并给出下界构造。Irena Penev、Maya Stein 和 Ana Trujillo-Negrete 把原题转引为问题一之五，并证明二部图情形可取加数一。",
+      "motivation": "已有下界构造限制了上界的首项系数。原题问所有有限强连通有向图的最小距离核能否达到相应的上界，并使额外加数只依赖所取的半径。",
+      "statement": "对每个整数 $q \\ge 3$，是否存在一个常数 $C(q)$，使每个有限强连通有向图 $D$都有一个满足下式的 $q$-核 $Q$？\n\n$$\\lvert Q\\rvert \\le \\frac{\\lvert V(D)\\rvert}{q} + C(q)$$",
+      "title": "强连通有向图中的小型距离核"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-003632-BD6B-SmallDistanceKernelsInStronglyConnectedDigraphs",
+  "review_scope": {
+    "boundary_cases": "The empty graph admits the empty kernel. A singleton admits the singleton kernel through the zero-length path. The uniform constant can be increased to at least one.",
+    "correspondence": {
+      "conclusion": "One additive constant for the radius gives a size bound for a suitable kernel in each admissible graph, with the vertex count divided by the radius as the leading term.",
+      "correspondence": "The constant is chosen before the graph. The same finite set satisfies all three kernel conditions in Lean. Positive cross-multiplication gives the exact original size bound.",
+      "definitions": "Page one defines the kernel by independence and outward reachability. Page four specifies looplessness, ordered arcs, underlying graph edges and path lengths.",
+      "hypotheses": "Every integer radius at least three is allowed. The graph is finite, loopless and strongly connected, with each direction of an arc represented independently.",
+      "reviewer": "site-review-S76P61xKtpoPRjA1m041u-ALf-KlmF8jKibzJvS93KA",
+      "scope": "The proposition is the positive assertion underlying the full open question. The quoted paper proves the restricted assertion for bipartite digraphs.",
+      "source_statement": "Wang, Deng, and Chen pose Problem Three dot One. Question One dot Five on page two of the first arXiv version of Small q-kernels in digraphs quotes it in full."
+    },
+    "dependencies": "The target imports Mathlib for finite sets and cardinalities, digraphs and quiver paths. The mathematical translation uses simple paths and multiplication by a positive integer.",
+    "domains": "The natural radius with the inclusive lower bound represents the specified integers. Every finite digraph can be represented on a finite type in the chosen universe.",
+    "nonvacuity": "A graph on two vertices with opposite arcs satisfies directed strong connectivity and admits either singleton as a distance kernel at each radius in the question.",
+    "preparer": "site-publication-ebd9dad1ff262f4f9a3f743d683bd45419543af8",
+    "reviewer": "site-review-S76P61xKtpoPRjA1m041u-ALf-KlmF8jKibzJvS93KA",
+    "source_sha256": "c39815764dcc1dbf09249ed16f39ed9d7247461af15536489299d5140465684e",
+    "target_digest": "87fcb92547bf32fb834bb949020006bfa208387c410b3342683d9978e4f18fb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiaoyi Wang",
+      "Bo Deng",
+      "Bin Chen"
+    ],
+    "locator": "Problem Three dot One in the paper by Xiaoyi Wang, Bo Deng, and Bin Chen. The complete quotation is Question One dot Five on page two in Section One of the first arXiv version of the paper by Irena Penev, Maya Stein, and Ana Trujillo-Negrete.",
+    "path": "README.md",
+    "prior_credit": "Xiaoyi Wang, Bo Deng, and Bin Chen posed the question and gave lower-bound examples that make the leading coefficient sharp. Irena Penev, Maya Stein, and Ana Trujillo-Negrete quote the question and deduce the bipartite case with additive constant one in the following paragraph.",
+    "revision": "ebd9dad1ff262f4f9a3f743d683bd45419543af8",
+    "sha256": "c39815764dcc1dbf09249ed16f39ed9d7247461af15536489299d5140465684e"
+  },
+  "source_digest": "c39815764dcc1dbf09249ed16f39ed9d7247461af15536489299d5140465684e",
+  "sources": {
+    "README.md": {
+      "sha256": "c39815764dcc1dbf09249ed16f39ed9d7247461af15536489299d5140465684e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 3 ≤ q →\n    ∃ C : ℕ,\n      ∀ (V : Type) [Fintype V] (G : Digraph V),\n        (∀ v, ¬ G.Adj v v) →\n        letI : Quiver.{0} V := ⟨fun a b => PLift (G.Adj a b)⟩\n        (∀ a b : V, ∃ p : Quiver.Path a b, p.vertices.Nodup) →\n        ∃ Q : Finset V,\n          (∀ ⦃a b⦄, a ∈ Q → b ∈ Q → ¬ G.Adj a b) ∧\n          (∀ v : V, ∃ a ∈ Q, ∃ p : Quiver.Path a v,\n            p.vertices.Nodup ∧ p.length ≤ q) ∧\n          q * Q.card ≤ Fintype.card V + q * C\n",
+    "state": "preparing",
+    "target_digest": "87fcb92547bf32fb834bb949020006bfa208387c410b3342683d9978e4f18fb4"
+  },
+  "target_id": "proposition"
+}
