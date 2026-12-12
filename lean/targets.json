@@ -24,6 +24,30 @@
           "value": "肯定答案将确定强连通有向图中最小距离核大小的最优首项系数，覆盖题中每个半径。所问上界只允许误差随半径变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph admits the empty kernel. A singleton admits the singleton kernel through the zero-length path. The uniform constant can be increased to at least one.",
+        "correspondence": {
+          "conclusion": "One additive constant for the radius gives a size bound for a suitable kernel in each admissible graph, with the vertex count divided by the radius as the leading term.",
+          "correspondence": "The constant is chosen before the graph. The same finite set satisfies all three kernel conditions in Lean. Positive cross-multiplication gives the exact original size bound.",
+          "definitions": "Page one defines the kernel by independence and outward reachability. Page four specifies looplessness, ordered arcs, underlying graph edges and path lengths.",
+          "hypotheses": "Every integer radius at least three is allowed. The graph is finite, loopless and strongly connected, with each direction of an arc represented independently.",
+          "reviewer": "site-review-S76P61xKtpoPRjA1m041u-ALf-KlmF8jKibzJvS93KA",
+          "scope": "The proposition is the positive assertion underlying the full open question. The quoted paper proves the restricted assertion for bipartite digraphs.",
+          "source_statement": "Wang, Deng, and Chen pose Problem Three dot One. Question One dot Five on page two of the first arXiv version of Small q-kernels in digraphs quotes it in full."
+        },
+        "dependencies": "The target imports Mathlib for finite sets and cardinalities, digraphs and quiver paths. The mathematical translation uses simple paths and multiplication by a positive integer.",
+        "domains": "The natural radius with the inclusive lower bound represents the specified integers. Every finite digraph can be represented on a finite type in the chosen universe.",
+        "evidence": {
+          "audit_sha256": "4c1015f20961c939a43d2e88f2c90d514c728f020571445fa00c53053e4041a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dda45602de37affdd32084231550cf39d869aa9bb730eea090c987bd62f0c47d"
+        },
+        "nonvacuity": "A graph on two vertices with opposite arcs satisfies directed strong connectivity and admits either singleton as a distance kernel at each radius in the question.",
+        "preparer": "site-publication-ebd9dad1ff262f4f9a3f743d683bd45419543af8",
+        "reviewer": "site-review-S76P61xKtpoPRjA1m041u-ALf-KlmF8jKibzJvS93KA",
+        "source_sha256": "c39815764dcc1dbf09249ed16f39ed9d7247461af15536489299d5140465684e",
+        "target_digest": "87fcb92547bf32fb834bb949020006bfa208387c410b3342683d9978e4f18fb4"
+      },
       "source": {
         "authors": [
           "Xiaoyi Wang",
@@ -36,7 +60,7 @@
         "revision": "ebd9dad1ff262f4f9a3f743d683bd45419543af8",
         "sha256": "c39815764dcc1dbf09249ed16f39ed9d7247461af15536489299d5140465684e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "87fcb92547bf32fb834bb949020006bfa208387c410b3342683d9978e4f18fb4"
     }
   }
